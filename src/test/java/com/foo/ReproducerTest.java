@@ -22,6 +22,15 @@ public class ReproducerTest {
 
     @Test
     public void reproduce() {
+        final Address address = new Address("123 Main St", "Springfield", "IL", "62701");
+        final MyEntity myEntity = new MyEntity("test", address);;
+        datastore.save(myEntity);
+        final MyEntity retrieved = datastore.find(MyEntity.class)
+                .filter(dev.morphia.query.filters.Filters
+                .eq("name", "test"))
+                .first();
+
+        org.testng.Assert.assertEquals(myEntity, retrieved);
     }
 
     @NotNull
